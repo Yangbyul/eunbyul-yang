@@ -249,7 +249,9 @@ def sync_papers_json(pubs, papers_path):
             entry['lang'] = pub['lang']
             entry['type'] = pub['type']
             entry['coauthors'] = pub['coauthors']
-            entry['role'] = pub['role']
+            # 교신저자는 CV 저자 순서로 알 수 없어 papers.json에 직접 적는다 — 덮어쓰지 않는다
+            if entry.get('role') != '교신저자':
+                entry['role'] = pub['role']
             result.append(entry)
             removed_keys.discard(key)
         else:
